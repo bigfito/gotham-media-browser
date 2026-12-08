@@ -10,7 +10,7 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 # numpy must stay <2: torch 2.2.2 wheels are compiled against the NumPy 1.x ABI.
 numpy==1.26.4
-torch==2.2.2
+torch==2.12.1+cpu
 torchvision==0.17.2
 torchaudio==2.2.2
 # timm >=0.9 exposes `timm.layers`, the import path current ImageBind uses.
