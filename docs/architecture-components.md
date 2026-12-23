@@ -18,7 +18,7 @@
 | Object storage | **GCS public bucket objects** (no signed URLs) |
 | Embeddings | Meta ImageBind (OSS), Docker helper, sync HTTP, **1024-d** |
 | Modalities | Image, audio, video (+ text queries via ImageBind text) |
-| App stack | Java 25 · Spring Boot 4.1.1 · **Maven multi-module** (`gotham-common` + `gotham-web` + **`gotham-datagen` console** — non-Boot) · Thymeleaf · ES Java API Client 9.4.x · package `com.gotham.newsmediabrowser` |
+| App stack | Java 25 · Spring Boot 4.2.1 · **Maven multi-module** (`gotham-common` + `gotham-web` + **`gotham-datagen` console** — non-Boot) · Thymeleaf · ES Java API Client 9.5.x · package `com.gotham.newsmediabrowser` |
 | ES credentials | Endpoint + API key: **placeholders** in committed `application.properties`; real values in untracked `application-local.properties` (or env) |
 | GCS credentials | Bucket/project: placeholders in properties (real values in untracked override); SA JSON **secret file** `secrets/gcp-sa.json` |
 | Landing | `/` — two panels: articles · multimedia |
@@ -40,7 +40,7 @@
 
 ```mermaid
 flowchart LR
-  U[Browser] --> WEB[Gotham Web<br/>Spring Boot 4.1.1 + Thymeleaf]
+  U[Browser] --> WEB[Gotham Web<br/>Spring Boot 4.2.1 + Thymeleaf]
   DG[gotham-datagen console] -->|HTTP CRUD| WEB
   DG --> HELPERS[Docker Ollama · ComfyUI · Kokoro]
   WEB --> JI[(gotham-journalists)]

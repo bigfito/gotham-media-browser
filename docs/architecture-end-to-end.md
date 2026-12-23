@@ -3,7 +3,7 @@
 **Status:** Implementation snapshot 2026-09-09 — **P0–P10 done** (42/42). Post-plan hardening (2 passes): journalist cascade is a partial update that cannot wipe vectors, media captions round-trip, vector-search session is scoped to vector mode, ImageBind `model_loaded` health. Authoritative board: [`implementation-state.md`](./implementation-state.md).  
 **Product:** Single-brand online news & multimedia browser prototype  
 **Persistence:** Elastic Cloud Serverless + public GCS (no RDBMS)  
-**App:** Java 25 · Spring Boot 4.1.1 · Thymeleaf · **Maven multi-module** (`gotham-common` + `gotham-web` + **`gotham-datagen` console** — non-Boot) · Elasticsearch Java API Client · Docker Compose  
+**App:** Java 25 · Spring Boot 4.2.1 · Thymeleaf · **Maven multi-module** (`gotham-common` + `gotham-web` + **`gotham-datagen` console** — non-Boot) · Elasticsearch Java API Client · Docker Compose  
 
 Open parent `pom.xml` in IntelliJ IDEA Ultimate.
 
@@ -33,7 +33,7 @@ This is the **canonical architecture overview**. Detail specs live in linked doc
 
 ```mermaid
 flowchart LR
-  U[Browser] --> WEB[gotham-web<br/>Spring Boot 4.1.1 + Thymeleaf<br/>:8080]
+  U[Browser] --> WEB[gotham-web<br/>Spring Boot 4.2.1 + Thymeleaf<br/>:8080]
   DG[gotham-datagen<br/>Java console] -->|POST /journalist /article| WEB
   DG --> OLL[Docker Ollama · Qwen 2.5 7B]
   DG --> CFY[Docker ComfyUI · SDXL-Turbo / Wan 1.3B]

@@ -27,7 +27,7 @@ services:
     image: gotham-web:dev
     container_name: gotham-web
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     env_file:
       - path: ./.env
         required: false
@@ -51,7 +51,7 @@ services:
     image: imagebind-service:dev
     container_name: imagebind-service
     ports:
-      - "8081:8081"
+      - "127.0.0.1:8081:8081"
     environment:
       # "imagebind" = real Meta model (default); "stub" = deterministic, no weights.
       IMAGEBIND_BACKEND: imagebind
@@ -84,7 +84,7 @@ services:
     profiles:
       - datagen
     ports:
-      - "11434:11434"
+      - "127.0.0.1:11434:11434"
     volumes:
       - ollama-models:/root/.ollama
     healthcheck:
@@ -101,7 +101,7 @@ services:
     profiles:
       - datagen
     ports:
-      - "8880:8880"
+      - "127.0.0.1:8880:8880"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8880/docs')"]
       interval: 10s
@@ -121,7 +121,7 @@ services:
     profiles:
       - datagen
     ports:
-      - "8188:8188"
+      - "127.0.0.1:8188:8188"
     environment:
       COMFYUI_BACKEND: comfyui
       COMFYUI_ARGS: "--cpu --listen 0.0.0.0 --port 8188"

@@ -32,7 +32,7 @@
 | Item | Value |
 |------|--------|
 | Language | Java **25** |
-| Framework | Spring Boot **4.1.1** |
+| Framework | Spring Boot **4.2.1** |
 | Build | Maven **3.9.x** **multi-module** (IntelliJ IDEA Ultimate–friendly) |
 | UI | Thymeleaf (server-rendered) |
 | Search | Elasticsearch Java API Client (Boot BOM ~9.4.x) |
@@ -156,7 +156,7 @@ See [`testing-strategy.md`](./testing-strategy.md).
 **Goal:** Buildable multi-module Maven project + Compose stubs + agent docs. Importable in IntelliJ IDEA Ultimate.
 
 ### P0-T01 — Parent POM + `gotham-common` + `gotham-web` skeleton
-- **Create:** Parent `pom.xml` (`packaging` `pom`, modules `gotham-common`, `gotham-web`); both child modules; Java 25; Spring Boot 4.1.1 parent/BOM; package `com.gotham.newsmediabrowser`.  
+- **Create:** Parent `pom.xml` (`packaging` `pom`, modules `gotham-common`, `gotham-web`); both child modules; Java 25; Spring Boot 4.2.1 parent/BOM; package `com.gotham.newsmediabrowser`.  
 - **Do:** `gotham-web` has `@SpringBootApplication`, empty `application.properties` with **placeholder** ES/GCS/ImageBind keys (see credentials table); `gotham-common` empty library jar.  
 - **Do:** Wire **Surefire** (unit) + **Failsafe** (integration) plugins in parent; JUnit 5 on test classpath for both modules; placeholder `*Test` / empty `src/test/java` layout so `mvn test` succeeds.  
 - **Do:** Root `.gitignore` for `**/target/`, `secrets/*.json` (allow `*.example`), IDE files as appropriate.  

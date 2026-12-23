@@ -9,17 +9,19 @@
 #    INSTALL_IMAGEBIND=true  (default) installs the real PyTorch + ImageBind
 #                            stack; `IMAGEBIND_BACKEND=imagebind` then serves
 #                            real vectors (downloads ~4.5 GB weights on first
-#                            embed — mount a volume on /root/.cache to persist).
+#                            embed — mount a volume on /app/.checkpoints to persist).
 #    INSTALL_IMAGEBIND=false skips the heavy stack for a fast image that only
 #                            serves the deterministic `stub` backend (CI / smoke).
-#  Python 3.10 matches Meta ImageBind's supported runtime.
+#  Python 3.11 is required by Pillow 13 (3.10 is EOL) and still has torch 2.2.2
+#  CPU wheels for amd64 and aarch64.
 # =============================================================================
-FROM python:3.10-slim
+FROM python:3.11-slim
 
 ARG INSTALL_IMAGEBIND=true
 ENV PYTHONUNBUFFERED=1 \
     IMAGEBIND_BACKEND=imagebind \
-    IMAGEBIND_DEVICE=cpu
+    IMAGEBIND_DEVICE=cpu \
+    HOME=/home/imagebind
 
 WORKDIR /app
 
@@ -41,6 +43,13 @@ RUN pip install --no-cache-dir -r requirements.txt && \
 
 COPY app.py embedders.py ./
 
+# Drop privileges. Named volumes inherit ownership from these directories on first mount.
+RUN groupadd --gid 10001 imagebind \
+    && useradd --uid 10001 --gid imagebind --home-dir /home/imagebind --create-home --shell /usr/sbin/nologin imagebind \
+    && mkdir -p /app/.checkpoints /home/imagebind/.cache \
+    && chown -R imagebind:imagebind /app /home/imagebind
+
+USER imagebind
 EXPOSE 8081
 
 # One worker: the model is large and holds CPU; scale by running more containers.

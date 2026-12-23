@@ -67,7 +67,7 @@
   <path class="line" d="M840,200 H880"/>
   <path class="line" d="M840,320 H880"/>
 
-  <text class="t" x="40" y="560">gotham-web (:8080) · Thymeleaf · Java 25 / Spring Boot 4.1.1 · Elastic Cloud Serverless</text>
+  <text class="t" x="40" y="560">gotham-web (:8080) · Thymeleaf · Java 25 / Spring Boot 4.2.1 · Elastic Cloud Serverless</text>
   <text class="t" x="40" y="584">UI mockups: ui-mockups/ · Spec: docs/architecture-end-to-end.md</text>
   <text class="t" x="40" y="608">© 2020 Packt · © 2026 · MIT</text>
 </svg>

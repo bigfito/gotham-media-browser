@@ -19,7 +19,8 @@ FROM python:3.11-slim
 ARG INSTALL_COMFYUI=true
 ENV PYTHONUNBUFFERED=1 \
     COMFYUI_BACKEND=comfyui \
-    COMFYUI_ARGS="--cpu --listen 0.0.0.0 --port 8188"
+    COMFYUI_ARGS="--cpu --listen 0.0.0.0 --port 8188" \
+    HOME=/home/comfyui
 
 WORKDIR /app
 
@@ -42,8 +43,14 @@ RUN if [ "$INSTALL_COMFYUI" = "true" ]; then \
 COPY entrypoint.sh stub_server.py ./
 COPY workflows/ ./workflows/
 
-RUN chmod +x entrypoint.sh
+# Named volumes for models/output inherit ownership from these directories on first mount.
+RUN chmod +x entrypoint.sh \
+    && groupadd --gid 10001 comfyui \
+    && useradd --uid 10001 --gid comfyui --home-dir /home/comfyui --create-home --shell /usr/sbin/nologin comfyui \
+    && mkdir -p /app/ComfyUI/models /app/ComfyUI/output /home/comfyui/.cache \
+    && chown -R comfyui:comfyui /app /home/comfyui
 
+USER comfyui
 EXPOSE 8188
 
 ENTRYPOINT ["/app/entrypoint.sh"]
