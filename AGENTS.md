@@ -65,11 +65,11 @@ Live `*IT` classes skip unless env vars are set (datagen helper ITs probe Compos
 - Journalist edit/delete: **cascade** the nested bylines via `ArticleRepository.updateJournalistBylines` (a **partial** ES update) — never a full document reindex; see the invariants below  
 - Embeddings: ImageBind **1024-d**, built **in-repo**  
 - Pagination: `size` ∈ {25, 50, 100} → ES `from`/`size`  
-- Java 25 · Spring Boot 4.1.1 · Thymeleaf · multi-module Maven  
+- Java 25 · Spring Boot 4.2.1 · Thymeleaf · multi-module Maven  
 - Package: `com.gotham.newsmediabrowser`  
 - ES endpoint + API key: **placeholders** in committed `application.properties`; real values in untracked `application-local.properties` (or env) — **never commit secrets**  
 - GCS SA JSON: **secret file** under `secrets/` (never commit real key)  
-- Build on **JDK 25** (`JAVA_HOME` → the Java 25 LTS home), matching Spring Boot 4.1.1's baseline  
+- Build on **JDK 25** (`JAVA_HOME` → the Java 25 LTS home), matching Spring Boot 4.2.1's baseline  
 - **Fault tolerance:** every unexpected failure shows branded error page with **reason** (see `docs/ui-design-errors.md`); no Whitelabel stack dumps to users  
 - **Synthetic data:** only in **P10** via Java **console** `gotham-datagen` (not Spring Boot); load through HTTP CRUD — never bypass to ES/GCS from the generator  
 - **Testing:** unit tests for **all** backend + frontend (MockMvc); integration tests for Elasticsearch, ImageBind, and datagen helpers  

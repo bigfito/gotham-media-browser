@@ -5,7 +5,7 @@ buried in the [`implementation-state.md`](./implementation-state.md) task log. E
 **symptom → cause → fix → where**. The DSL cookbook is
 [`elasticsearch-search-methods.md`](./elasticsearch-search-methods.md).
 
-## Elasticsearch (Serverless, `elasticsearch-java` 9.4.5)
+## Elasticsearch (Serverless, `elasticsearch-java` 9.5.7)
 
 ### Nested vector kNN leaves `inner_hits` empty
 - **Symptom:** a top-level `knn` over the nested `multimedia.asset_vector` returns the parent article
@@ -186,3 +186,16 @@ buried in the [`implementation-state.md`](./implementation-state.md) task log. E
 - **Fix:** treat prose that contradicts a deliberate fix as part of the bug. Corrected the wording,
   synced `ui-mockups/` with the shipped templates, and added the **Locked invariants** table in
   `AGENTS.md` so each invariant names the test that pins it.
+
+## Security remediation (2026-12-23)
+
+### Keep the patched stack pins
+- **Symptom:** Dependabot and scanners flagged Tomcat 11.0.24, GCP transitive gRPC/protobuf/guava,
+  Pillow 10.4.0, python-multipart 0.0.20, root containers, and Compose ports published on `0.0.0.0`.
+- **Fix:** Spring Boot **4.2.1** (Tomcat **11.0.30**, elasticsearch-java **9.5.7**), Google
+  `libraries-bom` **26.97.0** (gRPC 1.85.1, protobuf 4.33.6, guava 33.8.0-jre), Pillow **>= 13.0.0**,
+  python-multipart **>= 0.0.31**. ImageBind moved from Python 3.10 to **3.11** because Pillow 13
+  dropped 3.10; torch 2.2.2 still publishes cp311 CPU wheels for amd64 and aarch64.
+- **Where:** parent `pom.xml`, Python requirements, the three in-repo Dockerfiles, `docker-compose.yml`.
+  Runtime images use a non-root `USER` (uid 10001). `gotham-web` runtime is `eclipse-temurin:25-jre`.
+  Published Compose ports bind to `127.0.0.1`. Do not revert these pins to the 4.1.1 / 26.50.0 line.

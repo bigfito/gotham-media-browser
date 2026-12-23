@@ -29,7 +29,7 @@ Prototype design package for a single-brand news & multimedia browser on **Elast
 
 ## Locked stack
 
-Java 25 · Spring Boot 4.1.1 · Thymeleaf · **Maven multi-module** (`gotham-common` + `gotham-web` + **`gotham-datagen` console** — plain-`main`, non-Boot) · ES Java client · Docker Compose (`gotham-web` + `imagebind-service`; profile **`datagen`** = Ollama / ComfyUI / Kokoro) · ImageBind 1024-d · M4 32 GB lab · **unit + integration tests** (ES / ImageBind / datagen helpers) · **42 / 42** implementation tasks (P0–P10) done
+Java 25 · Spring Boot 4.2.1 · Thymeleaf · **Maven multi-module** (`gotham-common` + `gotham-web` + **`gotham-datagen` console** — plain-`main`, non-Boot) · ES Java client · Docker Compose (`gotham-web` + `imagebind-service`; profile **`datagen`** = Ollama / ComfyUI / Kokoro) · ImageBind 1024-d · M4 32 GB lab · **unit + integration tests** (ES / ImageBind / datagen helpers) · **42 / 42** implementation tasks (P0–P10) done
 
 Open the parent `pom.xml` in **IntelliJ IDEA Ultimate** as a Maven project.
 

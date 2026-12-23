@@ -25,16 +25,22 @@ COPY gotham-common/src gotham-common/src
 COPY gotham-web/src gotham-web/src
 RUN ./mvnw -q -B -pl gotham-web -am -DskipTests package
 
-# ---- Stage 2: slim runtime ----
-FROM eclipse-temurin:25-jdk AS run
+# ---- Stage 2: slim JRE runtime (no compiler / JDK tools in the running image) ----
+FROM eclipse-temurin:25-jre AS run
 WORKDIR /app
 
 # ffprobe (ffmpeg package) measures upload duration for the AUDIO/VIDEO time caps. Without it the app
 # still runs — it falls back to the JDK WAV/MP4 parsers — but MP3/OGG/WebM would go unmeasured.
-RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -rf /var/lib/apt/lists/*
+# The process then drops to a dedicated non-root user.
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/* \
+    && groupadd --gid 10001 gotham \
+    && useradd --uid 10001 --gid gotham --home-dir /app --no-create-home --shell /usr/sbin/nologin gotham
 
 COPY --from=build /src/gotham-web/target/gotham-web-*.jar /app/gotham-web.jar
+RUN chown -R gotham:gotham /app
 
 # Real secrets are provided at runtime (mounted secrets/ + env vars), never baked in.
+USER gotham
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/gotham-web.jar"]
